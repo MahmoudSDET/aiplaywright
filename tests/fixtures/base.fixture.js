@@ -2,6 +2,7 @@
 const base = require('@playwright/test');
 const { OffersPage } = require('../pages/OffersPage');
 const { LoginPage } = require('../pages/LoginPage');
+const { AngularPracticePage } = require('../pages/AngularPracticePage');
 
 /**
  * Custom test fixtures — extends Playwright's base test.
@@ -30,6 +31,16 @@ const test = base.test.extend({
         const loginPage = new LoginPage(page);
         await loginPage.navigate();
         await use(loginPage);
+    },
+
+    /**
+     * AngularPracticePage fixture — auto-navigated.
+     * Usage: test('...', async ({ angularPracticePage }) => { ... })
+     */
+    angularPracticePage: async ({ page }, use) => {
+        const angularPracticePage = new AngularPracticePage(page);
+        await angularPracticePage.navigate();
+        await use(angularPracticePage);
     },
 });
 
